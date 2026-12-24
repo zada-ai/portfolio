@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -11,6 +11,27 @@ const navLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 80) {
+        setVisible(true);
+      } else if (currentY > lastScrollY.current + 6) {
+        setVisible(false);
+      } else if (currentY < lastScrollY.current - 6) {
+        setVisible(true);
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -22,7 +43,11 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-[62px] sm:h-[76px] w-full bg-white/86 backdrop-blur-md border-b border-[#E4E9F2]">
+      <header
+        className={`sticky top-0 z-50 h-[62px] sm:h-[76px] w-full bg-white/86 backdrop-blur-md border-b border-[#E4E9F2] transition-transform duration-300 ease-out ${
+          visible || open ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
         <div className="max-w-[1280px] mx-auto h-full px-5 lg:px-20 flex items-center justify-between">
           {/* Brand */}
           <a href="/#home" className="flex items-center gap-2.5 sm:gap-3 group">
