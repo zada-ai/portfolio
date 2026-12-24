@@ -1,192 +1,73 @@
 import React from "react";
+import { PhoneCall, Workflow, Code2 } from "lucide-react";
+import SectionHeader from "../components/SectionHeader";
+import Reveal from "../components/Reveal";
+
+const services = [
+  {
+    title: "AI voice agents",
+    description:
+      "Self-hosted AI phone agents built with FreeSWITCH, Deepgram STT, Sarvam voice synthesis, and OpenRouter LLMs for natural automated calls.",
+    icon: PhoneCall,
+    tileBg: "bg-[#1F4FE0]/10",
+    iconColor: "text-[#1F4FE0]",
+  },
+  {
+    title: "Workflow automation",
+    description:
+      "End-to-end n8n and Make pipelines connecting CRMs, webhooks, third-party REST APIs, and chatbots to eliminate manual work.",
+    icon: Workflow,
+    tileBg: "bg-[#E5303F]/10",
+    iconColor: "text-[#E5303F]",
+  },
+  {
+    title: "Full-stack web apps",
+    description:
+      "Production SaaS dashboards, CRMs, POS platforms, and e-commerce stores crafted with React.js, Next.js, Tailwind CSS, PHP, and Laravel.",
+    icon: Code2,
+    tileBg: "bg-[#0B2A7A]/10",
+    iconColor: "text-[#0B2A7A]",
+  },
+];
 
 const About = () => {
   return (
+    <section id="about" className="w-full bg-[#FFFFFF] py-16 sm:py-20 lg:py-28">
+      <div className="max-w-[1280px] mx-auto px-5 lg:px-20">
+        <Reveal>
+          <SectionHeader
+            number="01"
+            label="WHAT I DO"
+            title="Less manual work. More tools that just run."
+            subtitle="I'm Sohaib Mehmood, an AI Automation & Full Stack Developer based in Rawalpindi, Pakistan. I focus on removing manual work, writing clean code, and shipping internal tools and web apps that teams actually use."
+          />
+        </Reveal>
 
-<section id="about" className="w-full bg-black py-16 md:py-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {services.map((service, idx) => (
+            <Reveal key={service.title} delay={idx * 90}>
+              <div className="card-surface card-hover press-scale rounded-[20px] p-5 sm:p-7 lg:p-8 h-full flex flex-row sm:flex-col items-start gap-4 sm:gap-0">
+                <div
+                  className={`w-12 h-12 sm:w-13 sm:h-13 rounded-2xl ${service.tileBg} ${service.iconColor} flex items-center justify-center shrink-0 sm:mb-6`}
+                >
+                  <service.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                </div>
 
-<div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="min-w-0">
+                  <h3 className="font-heading font-bold text-[18px] sm:text-[21px] text-[#0B1530] mb-1.5 sm:mb-3">
+                    {service.title}
+                  </h3>
 
-
-{/* Heading */}
-
-<h1 className="
-text-3xl
-sm:text-4xl
-md:text-5xl
-font-bold
-text-white
-text-center
-mb-12
-">
-
-About Me
-
-</h1>
-
-
-
-<div className="
-flex
-flex-col
-md:flex-row
-items-center
-gap-10
-md:gap-16
-">
-
-
-{/* Image */}
-
-<div className="
-w-full
-md:w-1/2
-flex
-justify-center
-">
-
-<img
-src="/img for portfolio/portfolio.jpg"
-alt="Sohaib"
-className="
-w-40
-h-40
-sm:w-52
-sm:h-52
-md:w-64
-md:h-64
-rounded-2xl
-object-cover
-shadow-2xl
-border
-border-gray-700
-hover:scale-105
-transition
-duration-300
-"
-/>
-
-</div>
-
-
-
-{/* Text */}
-
-<div className="
-w-full
-md:w-1/2
-text-center
-md:text-left
-space-y-6
-">
-
-
-<h2 className="
-text-2xl
-sm:text-3xl
-md:text-4xl
-font-semibold
-text-white
-">
-
-I'm Sohaib
-
-</h2>
-
-
-
-<p className="
-text-gray-300
-text-base
-sm:text-lg
-leading-relaxed
-">
-
-I am a Full Stack Developer with experience in modern web development.
-I build websites using React.js, Next.js, Tailwind CSS and Laravel.
-
-</p>
-
-
-
-<p className="
-text-gray-300
-text-base
-sm:text-lg
-leading-relaxed
-">
-
-I also work with WordPress, MySQL and Supabase.
-I design UI/UX in Figma.
-
-</p>
-
-
-
-{/* Buttons */}
-
-<div className="
-flex
-flex-wrap
-gap-4
-justify-center
-md:justify-start
-">
-
-<a
-href="#contact"
-className="
-px-6
-py-3
-bg-blue-600
-rounded-xl
-text-white
-font-medium
-hover:bg-blue-700
-transition
-"
->
-
-Hire Me
-
-</a>
-
-
-
-<a
-href="#projects"
-className="
-px-6
-py-3
-border
-border-gray-600
-rounded-xl
-text-white
-font-medium
-hover:bg-gray-800
-transition
-"
->
-
-View Projects
-
-</a>
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-</section>
-
+                  <p className="text-[14.5px] sm:text-[15px] leading-[1.6] sm:leading-[1.7] text-[#5B6478]">
+                    {service.description}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

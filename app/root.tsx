@@ -1,5 +1,4 @@
 import {
-  isRouteErrorResponse,
   Links,
   Meta,
   Outlet,
@@ -22,14 +21,13 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href:
-      "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap",
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,13 +35,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
 
-      <body className="bg-black text-white">
-
+      <body className="bg-[#FFFFFF] text-[#0B1530] antialiased selection:bg-[#1F4FE0]/15 selection:text-[#0B1530]">
         {children}
-
         <ScrollRestoration />
         <Scripts />
-
       </body>
     </html>
   );
@@ -53,9 +48,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-
       <Outlet />
-
       <Footer />
     </>
   );

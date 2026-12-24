@@ -1,236 +1,264 @@
 import type { Route } from "./+types/home";
 import React from "react";
-import Navbar from "./navbar";
+import { ArrowRight, PhoneCall, Workflow } from "lucide-react";
 import About from "./about";
-import Skills from './skills';  // extension .tsx hatao
+import Experience from "../components/Experience";
+import Skills from "./skills";
 import Projects from "./projects";
-import  Testimonials from "./testimonials";
+import Testimonials from "./testimonials";
 import Contact from "./contact";
-import Footer from "./footer";
+import MobileStickyBar from "../components/MobileStickyBar";
+import {
+  experienceList,
+  marqueeTech,
+  projectsData,
+} from "../data/portfolioData";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Sohaib's Portfolio" },
-    { name: "description", content: "Full stack, WordPress and Figma developer." },
+    { title: "Sohaib Mehmood — AI Automation & Full Stack Developer" },
+    {
+      name: "description",
+      content:
+        "AI Automation & Full Stack Developer building AI voice agents, n8n/Make workflow automations, and production web apps with React, Next.js, and Laravel.",
+    },
   ];
 }
 
-// const skillsFullStack = [
-//   "React",
-//   "Next.js",
-//   "PHP",
-//   "Laravel",
-//   "Tailwind CSS",
-//   "HTML",
-//   "Bootstrap",
-//   "jQuery",
-//   "JavaScript",
-// ];
-// const skillsWordPress = [
-//   "Theme Customization",
-//   "Plugin Development",
-//   "WooCommerce",
-//   "Page Builders",
-// ];
-// const skillsFigma = ["UI Design", "UX Design", "Wireframing", "Prototyping"];
-
-// const projects = {
-//   fullstack: [
-//     {
-//       title: "E-commerce Website",
-//       desc: "Built with React, Tailwind CSS & Laravel backend.",
-//     },
-//   ],
-//   wordpress: [
-//     {
-//       title: "WordPress Website",
-//       desc: "Custom theme and plugin development for clients.",
-//     },
-//   ],
-//   figma: [
-//     {
-//       title: "Landing Page Design",
-//       desc: "Click the link to open the Figma prototype.",
-//       link: "https://www.figma.com/proto/EXAMPLE",
-//     },
-//   ],
-// };
-
-// const Card = ({ icon, title, skills, onClick }) => (
-//   <div
-//     onClick={onClick}
-//     className="cursor-pointer bg-black shadow-lg rounded-xl p-6 flex flex-col items-center hover:scale-105 transform transition-all duration-300"
-//   >
-//     <div className="text-5xl text-blue-500 mb-4">{icon}</div>
-//     <h2 className="text-xl font-bold mb-2">{title}</h2>
-//     <ul className="text-gray-700 text-sm space-y-1">
-//       {skills.map((skill, index) => (
-//         <li key={index}>• {skill}</li>
-//       ))}
-//     </ul>
-//   </div>
-// );
-
-
-
 export default function Home() {
+  const totalProjects = projectsData.length;
+  const totalCompanies = experienceList.length;
+  const liveInProduction = projectsData.filter((p) => p.isLive).length;
+
   return (
-    <div className="bg-black flex flex-col items-center">
-     
-      {/* Intro Section */}
-    <section id="home" className="w-full bg-black py-16 md:py-24 text-white">
+    <main className="bg-[#FFFFFF] text-[#0B1530]">
+      {/* 2) HERO */}
+      <section
+        id="home"
+        className="relative overflow-hidden bg-[#FFFFFF] pt-7 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24"
+      >
+        {/* Animated Background Blobs */}
+        <div
+          aria-hidden="true"
+          className="blob-a pointer-events-none absolute -top-28 -left-24 w-[320px] h-[320px] lg:w-[480px] lg:h-[480px] rounded-full bg-[#1F4FE0]/12 blur-[100px]"
+        />
+        <div
+          aria-hidden="true"
+          className="blob-b pointer-events-none absolute top-24 -right-24 w-[280px] h-[280px] lg:w-[440px] lg:h-[440px] rounded-full bg-[#E5303F]/10 blur-[100px]"
+        />
 
-<div className="max-w-6xl mx-auto px-5">
+        <div className="relative max-w-[1280px] mx-auto px-5 lg:px-20">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] items-center gap-8 sm:gap-12 lg:gap-16">
+            {/* Left Column */}
+            <div>
+              {/* Status Pill */}
+              <div className="hero-enter hero-delay-0 inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#FFF1F2] border border-[#FBD0D5] text-[#B91C2B] text-[12.5px] sm:text-[13px] font-medium mb-5 sm:mb-7">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E5303F] pulse-red-dot shrink-0" />
+                <span>Available for freelance &amp; remote work</span>
+              </div>
 
-<div className="
-flex 
-flex-col-reverse 
-md:flex-row 
-items-center 
-justify-between 
-gap-12
-">
+              {/* H1 */}
+              <h1 className="hero-enter hero-delay-1 font-heading font-extrabold text-[38px] leading-[1.08] tracking-[-0.04em] sm:text-[52px] sm:tracking-[-0.03em] lg:text-[66px] lg:leading-[1.06] text-[#0B1530] mb-4 sm:mb-6">
+                I build <span className="gradient-shimmer">AI agents</span>{" "}
+                automations and web apps teams actually use.
+              </h1>
 
+              {/* Intro */}
+              <p className="hero-enter hero-delay-2 text-[15.5px] sm:text-[17px] lg:text-[19px] leading-[1.6] lg:leading-[1.65] text-[#5B6478] max-w-xl mb-6 sm:mb-8">
+                <span className="sm:hidden">
+                  n8n &amp; Make pipelines, self-hosted AI voice agents, and
+                  production apps in React, Next.js &amp; Laravel.
+                </span>
+                <span className="hidden sm:inline">
+                  AI Automation &amp; Full Stack Developer building n8n &amp;
+                  Make pipelines, self-hosted AI voice calling agents, REST API
+                  integrations, and production platforms in React, Next.js, and
+                  Laravel.
+                </span>
+              </p>
 
-{/* Left Text */}
+              {/* CTA Buttons — one row on mobile (flex 1.2 + flex 1, 52px) */}
+              <div className="hero-enter hero-delay-3 flex items-center gap-3 sm:gap-4 mb-2 lg:mb-10">
+                <a
+                  href="#contact"
+                  className="btn-lift press-scale flex-[1.2] sm:flex-none h-[52px] sm:h-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 sm:py-3.5 rounded-full bg-[#1F4FE0] hover:bg-[#0B2A7A] text-white font-medium text-[14.5px] sm:text-[15px] shadow-[0_10px_28px_rgba(31,79,224,0.32)] whitespace-nowrap"
+                >
+                  <span>Start a project</span>
+                  <ArrowRight className="w-4 h-4 btn-arrow shrink-0" />
+                </a>
 
-<div className="
-text-center 
-md:text-left
-w-full
-md:w-1/2
-animate-fadeIn
-">
+                <a
+                  href="#projects"
+                  className="btn-lift press-scale flex-1 sm:flex-none h-[52px] sm:h-auto inline-flex items-center justify-center gap-2 px-4 sm:px-7 sm:py-3.5 rounded-full bg-white border border-[#E4E9F2] hover:border-[#0B1530] text-[#0B1530] font-medium text-[14.5px] sm:text-[15px] whitespace-nowrap"
+                >
+                  <span className="sm:hidden">View work</span>
+                  <span className="hidden sm:inline">View projects</span>
+                </a>
+              </div>
 
-<h1 className="
-text-3xl
-sm:text-4xl
-md:text-5xl
-lg:text-6xl
-font-bold
-mb-4
-">
+              {/* Desktop Stats Row */}
+              <div className="hero-enter hero-delay-4 hidden lg:flex flex-wrap items-center gap-x-8 gap-y-4 pt-6 border-t border-[#E4E9F2]">
+                <div>
+                  <p className="font-heading font-extrabold text-[26px] text-[#0B1530] leading-none">
+                    {totalProjects}
+                  </p>
+                  <p className="text-[13px] text-[#5B6478] mt-1">
+                    projects shipped
+                  </p>
+                </div>
+                <span className="w-px h-8 bg-[#E4E9F2]" />
+                <div>
+                  <p className="font-heading font-extrabold text-[26px] text-[#0B1530] leading-none">
+                    {totalCompanies}
+                  </p>
+                  <p className="text-[13px] text-[#5B6478] mt-1">companies</p>
+                </div>
+                <span className="w-px h-8 bg-[#E4E9F2]" />
+                <div>
+                  <p className="font-heading font-extrabold text-[26px] text-[#E5303F] leading-none">
+                    {liveInProduction}
+                  </p>
+                  <p className="text-[13px] text-[#5B6478] mt-1">
+                    live in production
+                  </p>
+                </div>
+              </div>
+            </div>
 
-Hi, I'm 
+            {/* Right Column: Portrait + Floating Glass Chips */}
+            <div className="hero-enter hero-delay-2 flex flex-col items-center lg:items-end gap-7">
+              <div className="relative w-[300px] sm:w-full sm:max-w-[390px] lg:max-w-[420px]">
+                {/* Offset Outline Frame */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-[26px] sm:rounded-[32px] border-2 border-[#1F4FE0]/25 pointer-events-none"
+                />
 
-<span className="
-text-blue-500
-ml-2
-animate-pulse
-">
-Sohaib
-</span>
+                {/* Portrait Card: 300x340 mobile, 420x500 desktop */}
+                <div className="relative w-[300px] h-[340px] sm:w-full sm:h-auto sm:aspect-[420/500] rounded-[26px] sm:rounded-[32px] overflow-hidden bg-[#F5F7FC] border border-[#E4E9F2] shadow-[0_20px_50px_rgba(11,21,48,0.12)]">
+                  <img
+                    src="/sohaib-portrait.webp"
+                    alt="Sohaib Mehmood — AI Automation & Full Stack Developer"
+                    width={420}
+                    height={500}
+                    fetchPriority="high"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
 
-</h1>
+                {/* Floating Chip 1 */}
+                <div className="float-chip-1 absolute -left-3 sm:-left-6 top-5 sm:top-10 bg-white/92 backdrop-blur-md border border-[#E4E9F2] shadow-[0_12px_30px_rgba(11,21,48,0.1)] rounded-2xl px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3">
+                  <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-[#1F4FE0]/10 text-[#1F4FE0] flex items-center justify-center shrink-0">
+                    <PhoneCall className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </span>
+                  <div>
+                    <p className="font-heading font-bold text-[11.5px] sm:text-[13px] text-[#0B1530] leading-tight">
+                      <span className="sm:hidden">AI voice</span>
+                      <span className="hidden sm:inline">AI voice agents</span>
+                    </p>
+                    <p className="text-[10.5px] sm:text-[12px] text-[#5B6478] mt-0.5">
+                      <span className="sm:hidden">FreeSWITCH</span>
+                      <span className="hidden sm:inline">
+                        FreeSWITCH · LLMs
+                      </span>
+                    </p>
+                  </div>
+                </div>
 
+                {/* Floating Chip 2 */}
+                <div className="float-chip-2 absolute -right-3 sm:-right-6 bottom-5 sm:bottom-10 bg-white/92 backdrop-blur-md border border-[#E4E9F2] shadow-[0_12px_30px_rgba(11,21,48,0.1)] rounded-2xl px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3">
+                  <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-[#E5303F]/10 text-[#E5303F] flex items-center justify-center shrink-0">
+                    <Workflow className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </span>
+                  <div>
+                    <p className="font-heading font-bold text-[11.5px] sm:text-[13px] text-[#0B1530] leading-tight">
+                      n8n &amp; Make
+                    </p>
+                    <p className="text-[10.5px] sm:text-[12px] text-[#5B6478] mt-0.5">
+                      <span className="sm:hidden">Automations</span>
+                      <span className="hidden sm:inline">
+                        Workflow automation
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-<h2 className="
-text-lg
-sm:text-xl
-md:text-2xl
-font-semibold
-mb-4
-">
-Full Stack Developer
-</h2>
+              {/* Mobile / Tablet Stats Card (3 equal columns + dividers, last number RED) */}
+              <div className="lg:hidden w-full card-surface rounded-[20px] grid grid-cols-3 divide-x divide-[#E4E9F2] py-4 px-2 text-center mt-1">
+                <div className="px-2">
+                  <p className="font-heading font-extrabold text-[22px] text-[#0B1530] leading-none">
+                    {totalProjects}
+                  </p>
+                  <p className="text-[11.5px] text-[#5B6478] mt-1.5">
+                    Projects
+                  </p>
+                </div>
+                <div className="px-2">
+                  <p className="font-heading font-extrabold text-[22px] text-[#0B1530] leading-none">
+                    {totalCompanies}
+                  </p>
+                  <p className="text-[11.5px] text-[#5B6478] mt-1.5">
+                    Companies
+                  </p>
+                </div>
+                <div className="px-2">
+                  <p className="font-heading font-extrabold text-[22px] text-[#E5303F] leading-none">
+                    {liveInProduction}
+                  </p>
+                  <p className="text-[11.5px] text-[#5B6478] mt-1.5">
+                    Live apps
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      {/* 3) TECH MARQUEE */}
+      <div
+        aria-label="Technologies"
+        className="w-full bg-[#0B1530] py-4 sm:py-5 overflow-hidden border-y border-white/10"
+      >
+        <div className="marquee-track">
+          {[...marqueeTech, ...marqueeTech].map((tech, idx) => (
+            <div
+              key={`${tech}-${idx}`}
+              className="flex items-center shrink-0 pr-6 sm:pr-8"
+            >
+              <span className="font-heading font-bold text-[17px] lg:text-[22px] text-white tracking-[-0.02em] whitespace-nowrap">
+                {tech}
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#E5303F] ml-6 sm:ml-8 shrink-0"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
 
-<p className="
-text-gray-300
-mb-6
-text-sm
-sm:text-base
-md:text-lg
-leading-relaxed
-">
+      {/* 4) WHAT I DO (01) */}
+      <About />
 
-I build modern websites and web apps using
-React.js, Next.js, Tailwind CSS, PHP,
-Laravel and WordPress.
-I also design UI/UX in Figma.
+      {/* 5) EXPERIENCE (02) + EDUCATION */}
+      <Experience />
 
-</p>
+      {/* 6) SKILLS (03) */}
+      <Skills />
 
+      {/* 7) PROJECTS (04) */}
+      <Projects />
 
-{/* Skills */}
+      {/* 8) TESTIMONIALS (05) */}
+      <Testimonials />
 
-<div className="
-flex 
-flex-wrap 
-gap-3 
-justify-center 
-md:justify-start
-">
+      {/* 9) CONTACT (06) */}
+      <Contact />
 
-<span className="skill">React JS</span>
-<span className="skill">Next JS</span>
-<span className="skill">Tailwind</span>
-<span className="skill">Laravel</span>
-<span className="skill">WordPress</span>
-<span className="skill">MySQL</span>
-<span className="skill">Supabase</span>
-<span className="skill">Figma</span>
-
-</div>
-
-</div>
-
-
-
-{/* Image */}
-
-<div className="
-w-full
-md:w-1/2
-flex
-justify-center
-animate-zoom
-">
-
-<img
-src="/img for portfolio/portfolio.jpg"
-className="
-w-40
-h-40
-sm:w-52
-sm:h-52
-md:w-64
-md:h-64
-lg:w-72
-lg:h-72
-object-cover
-rounded-full
-border-4
-border-blue-500
-shadow-2xl
-hover:scale-110
-duration-500
-"
-/>
-
-</div>
-
-
-</div>
-
-</div>
-<div className="">
-  <About />
-</div>
-<div className="bg-black">
-  <Skills />
-</div>
-<div className="">
-  <Projects />
-</div>
-<div className="">
-  <Testimonials />
-</div>
-<div className="">
-  <Contact />
-</div>
-
-</section>
-    </div>
+      {/* Mobile Sticky Bottom Bar */}
+      <MobileStickyBar />
+    </main>
   );
 }
