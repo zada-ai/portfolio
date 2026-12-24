@@ -1,5 +1,15 @@
 import React from "react";
 import { ArrowLeft, Check } from "lucide-react";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "Figma UI/UX Design Projects | Sohaib Mehmood",
+    description:
+      "Modern UI/UX web design layouts, wireframes, and interactive prototypes designed in Figma by Sohaib Mehmood.",
+    path: "/projects/figma",
+  });
+}
 
 const images = [
   "/img for portfolio/Screenshot (495).webp",

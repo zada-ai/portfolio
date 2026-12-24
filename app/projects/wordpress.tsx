@@ -1,5 +1,15 @@
 import React from "react";
 import { ArrowLeft, Check } from "lucide-react";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "WordPress & WooCommerce Projects | Sohaib Mehmood",
+    description:
+      "Business and WooCommerce websites built with WordPress, Elementor, and custom theme development by Sohaib Mehmood.",
+    path: "/projects/wordpress",
+  });
+}
 
 const features = [
   "Modern WordPress & WooCommerce Storefront",

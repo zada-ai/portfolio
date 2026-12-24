@@ -13,16 +13,15 @@ import {
   marqueeTech,
   projectsData,
 } from "../data/portfolioData";
+import { buildSeoMeta } from "../data/seo";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sohaib Mehmood — AI Automation & Full Stack Developer" },
-    {
-      name: "description",
-      content:
-        "AI Automation & Full Stack Developer building AI voice agents, n8n/Make workflow automations, and production web apps with React, Next.js, and Laravel.",
-    },
-  ];
+  return buildSeoMeta({
+    title: "Sohaib Mehmood — AI Automation & Full Stack Developer",
+    description:
+      "Portfolio of Sohaib Mehmood, AI Automation & Full Stack Developer in Pakistan building AI voice calling agents (FreeSWITCH, Deepgram, LLMs), n8n & Make workflows, and React, Next.js & Laravel web apps.",
+    path: "/",
+  });
 }
 
 export default function Home() {

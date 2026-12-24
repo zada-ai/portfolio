@@ -1,5 +1,15 @@
 import React from "react";
 import { ArrowLeft, Check } from "lucide-react";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "Full Stack E-Commerce Projects | Sohaib Mehmood",
+    description:
+      "Gallery of custom full-stack e-commerce web apps built with React, Laravel, PHP, Tailwind CSS, and MySQL by Sohaib Mehmood.",
+    path: "/projects/fullstack",
+  });
+}
 
 const images = [
   "/img for portfolio/screencapture-127-0-0-1-8000-buy-2026-02-20-15_57_00 (1).webp",
