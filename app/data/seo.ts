@@ -1,6 +1,6 @@
 import { projectsData } from "./portfolioData";
 
-export const SITE_URL = "https://sohaibmehmood.netlify.app";
+export const SITE_URL = "https://portfolio-nu-two-7he3oxoz0b.vercel.app";
 export const SITE_NAME = "Sohaib Mehmood Portfolio";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/sohaib-portrait.webp`;
 

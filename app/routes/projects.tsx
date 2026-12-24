@@ -8,6 +8,16 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "../data/portfolioData";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "Projects | Sohaib Mehmood — AI Agents, n8n & Full Stack Apps",
+    description:
+      "Explore 15 production projects by Sohaib Mehmood including Jadid Khata, Mere Swari, PingZaar, e-Power Education, UABAT, Vanta Dubai, AI Voice Agent, and n8n automations.",
+    path: "/projects",
+  });
+}
 
 const categories: ProjectCategory[] = [
   "All",

@@ -10,6 +10,16 @@ import {
 } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "Contact Sohaib Mehmood | Hire AI Automation & Full Stack Developer",
+    description:
+      "Get in touch with Sohaib Mehmood for AI voice agents, n8n/Make workflow automation, or full-stack web development projects.",
+    path: "/contact",
+  });
+}
 
 interface FormErrors {
   name?: string;

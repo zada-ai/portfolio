@@ -3,6 +3,16 @@ import { Check } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { skillGroups } from "../data/portfolioData";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "Skills & Tech Stack | Sohaib Mehmood",
+    description:
+      "Technical skills of Sohaib Mehmood: n8n, Make, FreeSWITCH, Deepgram, OpenRouter LLMs, React.js, Next.js, Laravel, PHP, MySQL, PostgreSQL, Supabase, and Docker.",
+    path: "/skills",
+  });
+}
 
 const Skills = () => {
   return (

@@ -2,6 +2,16 @@ import React from "react";
 import { PhoneCall, Workflow, Code2 } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import { buildSeoMeta } from "../data/seo";
+
+export function meta() {
+  return buildSeoMeta({
+    title: "About Sohaib Mehmood | AI Automation & Full Stack Developer",
+    description:
+      "Learn about Sohaib Mehmood — AI Automation & Full Stack Developer in Rawalpindi building AI voice agents, n8n/Make workflows, and React, Next.js & Laravel web apps.",
+    path: "/about",
+  });
+}
 
 const services = [
   {

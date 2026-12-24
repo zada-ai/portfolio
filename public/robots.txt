@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sohaibmehmood.netlify.app/sitemap.xml
+Sitemap: https://portfolio-nu-two-7he3oxoz0b.vercel.app/sitemap.xml
